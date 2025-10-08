@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreya Nayak - Engineer. Strategist. Builder.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #a855f7;
+            --secondary: #06b6d4;
+            --accent: #ec4899;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f1f5f9;
+            --text: #cbd5e1;
+            --text-dark: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            z-index: -2;
+        }
+
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.15), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1), transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.1), transparent 50%);
+            z-index: -1;
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 6rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero {
+            padding-top: 8rem;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+            line-height: 1.2;
+        }
+
+        .hero-subtext {
+            font-size: 1.25rem;
+            color: var(--text);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(168, 85, 247, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .highlights {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .highlight-card {
+            padding: 1.5rem;
+            background: rgba(168, 85, 247, 0.05);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .highlight-card:hover {
+            transform: translateX(10px);
+            background: rgba(168, 85, 247, 0.1);
+            border-color: var(--primary);
+        }
+
+        .highlight-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin-top: 3rem;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+
+        .experience-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 2rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid var(--darker);
+        }
+
+        .experience-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+        }
+
+        .experience-header {
+            margin-bottom: 1rem;
+        }
+
+        .experience-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-company {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .experience-date {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .experience-description {
+            margin-top: 1rem;
+        }
+
+        .experience-description li {
+            margin-bottom: 0.75rem;
+            color: var(--text);
+            padding-left: 0.5rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.05), rgba(6, 182, 212, 0.05));
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.3);
+        }
+
+        .project-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .project-description li {
+            margin-bottom: 0.75rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            border-color: var(--primary);
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .education-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(236, 72, 153, 0.08));
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .education-degree {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-school {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-gpa {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .certifications-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .cert-item {
+            padding: 1.5rem;
+            background: rgba(6, 182, 212, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .cert-item:hover {
+            background: rgba(6, 182, 212, 0.1);
+            border-color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .cert-name {
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-issuer {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .recognition-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .recognition-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(168, 85, 247, 0.05));
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .recognition-card:hover {
+            transform: translateX(10px);
+            border-left-width: 8px;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
+        }
+
+        .recognition-text {
+            font-size: 1.1rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .contact-section {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 2rem;
+            background: rgba(168, 85, 247, 0.05);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+        }
+
+        .contact-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-timeline {
+                padding-left: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+        }
+
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .strength-item {
+            padding: 1.5rem;
+            background: rgba(168, 85, 247, 0.05);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .strength-item:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .strength-item strong {
+            color: white;
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="gradient-overlay"></div>
+
+    <nav>
+        <div class="container">
+            <div class="logo">SN</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-label">Software Engineer × Product Owner × Data Scientist</div>
+                <h1>Engineer. Strategist.<br>Builder of Intelligent Systems.</h1>
+                <p class="hero-subtext">
+                    Bridging data-driven engineering and product strategy, I craft scalable software and AI-powered solutions that drive real-world impact. With a strong foundation in software engineering and a growing focus on product ownership, I bring a balance of technical depth, agile execution, and user-centered thinking to every project.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">Explore My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Connect on LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>I'm <strong style="color: white;">Shreya Nayak</strong>, a software engineer and certified Scrum Product Owner with a Master's in Applied Data Science from the University of Southern California.</p>
+                    <p style="margin-top: 1.5rem;">I currently work at AtlasIED, developing intelligent hardware-software ecosystems — like TrojanHorse, a next-gen IP Endpoint featuring AI-driven capabilities. My career spans across engineering, data analytics, and emerging AI product development.</p>
+                    <p style="margin-top: 1.5rem;">I thrive where systems meet strategy — designing, building, and optimizing products that are technically robust, user-centric, and future-ready.</p>
+                </div>
+                <div class="highlights">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">💻</div>
+                        <strong style="color: white; display: block; margin-bottom: 0.5rem;">3+ Years in Engineering</strong>
+                        Software engineering and data systems
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-icon">🎯</div>
+                        <strong style="color: white; display: block; margin-bottom: 0.5rem;">Certified Product Owner</strong>
+                        CSPO with hands-on Agile delivery experience
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-icon">☁️</div>
+                        <strong style="color: white; display: block; margin-bottom: 0.5rem;">Cloud & Distributed Systems</strong>
+                        Technical expertise in scalable architectures
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-icon">🤖</div>
+                        <strong style="color: white; display: block; margin-bottom: 0.5rem;">AI & Product Design</strong>
+                        Passionate about generative AI and human-centered products
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <p class="section-subtitle">Building products that matter, one sprint at a time</p>
+            
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Software Engineer</div>
+                        <div class="experience-company">AtlasIED</div>
+                        <div class="experience-date">Jun 2024 – Present</div>
+                    </div>
+                    <ul class="experience-description">
+                        <li>Spearheaded <strong style="color: white;">TrojanHorse</strong>, next-gen IP Endpoint with AI-driven features, video, and iconography, enhancing user experience and product value</li>
+                        <li>Partnered with Product Managers to define acceptance criteria and refine the backlog, aligning deliverables with roadmap goals</li>
+                        <li>Defined and validated microservice standards within AlphaKing, improving scalability and cross-product interoperability</li>
+                        <li>Reduced runtime errors by <strong style="color: var(--accent);">10%</strong> and improved release predictability by <strong style="color: var(--accent);">4%</strong> through code standardization and review practices</li>
+                        <li>Facilitated Agile ceremonies and tracked metrics to ensure continuous progress toward product objectives</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Data Engineer</div>
+                        <div class="experience-company">Vergence Solutions</div>
+                        <div class="experience-date">Jan 2024 – Jun 2024</div>
+                    </div>
+                    <ul class="experience-description">
+                        <li>Re-architected a healthcare vaccine tracking platform, improving reporting accuracy and efficiency by <strong style="color: var(--accent);">10%</strong></li>
+                        <li>Automated reporting workflows using Power BI and Google Analytics, reducing prep time by <strong style="color: var(--accent);">95%</strong></li>
+                        <li>Built reusable data models and KPI dictionaries to standardize metrics across teams</li>
+                        <li>Integrated GA4 with Power BI for real-time data access, achieving <strong style="color: var(--accent);">90%</strong> faster KPI retrieval</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Course Producer</div>
+                        <div class="experience-company">University of Southern California</div>
+                        <div class="experience-date">Aug 2023 – May 2024</div>
+                    </div>
+                    <ul class="experience-description">
+                        <li>Led and mentored <strong style="color: var(--accent);">150+</strong> undergraduate data science students across projects and labs</li>
+                        <li>Facilitated sprint reviews and retrospectives, instilling Agile thinking and iterative improvement</li>
+                        <li>Acted as liaison between faculty and students, ensuring milestones aligned with curriculum goals</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Data Platform Intern</div>
+                        <div class="experience-company">CVS Health</div>
+                        <div class="experience-date">May 2023 – Aug 2023</div>
+                    </div>
+                    <ul class="experience-description">
+                        <li>Automated <strong style="color: var(--accent);">50+</strong> SQL scripts for over <strong style="color: var(--accent);">10TB</strong> of data pipelines using GCP tools</li>
+                        <li>Integrated HL7 v2 protocols into cloud workflows, improving interoperability and project delivery time by <strong style="color: var(--accent);">16%</strong></li>
+                        <li>Collaborated in Agile ceremonies and tracked KPIs for delivery optimization</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Lead Support Analyst</div>
+                        <div class="experience-company">USC Information Technology Services (ITS)</div>
+                        <div class="experience-date">Aug 2022 – May 2024</div>
+                    </div>
+                    <ul class="experience-description">
+                        <li>Managed technology operations across USC's classrooms, resolving <strong style="color: var(--accent);">50+</strong> issues weekly under time-critical conditions</li>
+                        <li>Promoted to Lead; mentored <strong style="color: var(--accent);">50+</strong> assistants, creating onboarding documentation to improve efficiency</li>
+                        <li>Leveraged incident data and user feedback to minimize recurring issues and downtime</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Projects & Publications</h2>
+            <p class="section-subtitle">Innovation through code and research</p>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-title">Smart Choice — Distributed File Storage</div>
+                    <ul class="project-description">
+                        <li>Developed an emulation-based file system using Firebase for real-time synchronization</li>
+                        <li>Integrated interactive CLI commands, improving user control and system transparency</li>
+                        <li>Demonstrated scalable cloud architecture and distributed systems design principles</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">Impact Analysis of COVID-19 on Indian Sectors</div>
+                    <ul class="project-description">
+                        <li>Conducted cross-sector data analysis and predictive modeling on pandemic effects</li>
+                        <li>Published findings in <strong style="color: var(--secondary);">ICCVBIC 2021 (Springer)</strong>, analyzing economic and behavioral trends</li>
+                        <li>Applied advanced statistical methods and visualization techniques for actionable insights</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Stack</h2>
+            <p class="section-subtitle">Tools and technologies I work with</p>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C#</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">PySpark</span>
+                        <span class="skill-tag">PyTorch</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Cloud Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Azure</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">GCP</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Analytics & BI</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Google Analytics</span>
+                        <span class="skill-tag">DBT</span>
+                        <span class="skill-tag">UiPath</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Collaboration Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">JIRA</span>
+                        <span class="skill-tag">Confluence</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Git/GitHub</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 5rem;">Core Strengths</h2>
+            <p class="section-subtitle">What I bring to the table</p>
+            
+            <div class="strengths-grid">
+                <div class="strength-item">
+                    <strong>Agile Delivery & Sprint Leadership</strong>
+                </div>
+                <div class="strength-item">
+                    <strong>Cross-Functional Collaboration</strong>
+                </div>
+                <div class="strength-item">
+                    <strong>Data-Driven Decision Making</strong>
+                </div>
+                <div class="strength-item">
+                    <strong>Generative AI & Product Experimentation</strong>
+                </div>
+                <div class="strength-item">
+                    <strong>KPI Definition & Tracking</strong>
+                </div>
+                <div class="strength-item">
+                    <strong>Roadmap Planning & Prioritization</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            
+            <div class="education-grid">
+                <div class="education-card">
+                    <div class="education-degree">M.S., Applied Data Science</div>
+                    <div class="education-school">University of Southern California</div>
+                    <div class="education-gpa">GPA: 3.95/4.0</div>
+                </div>
+
+                <div class="education-card">
+                    <div class="education-degree">B.E., Electronics & Telecommunications</div>
+                    <div class="education-school">Dwarkadas J. Sanghvi College of Engineering</div>
+                    <div class="education-gpa">GPA: 9.64/10</div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 5rem;">Certifications</h2>
+            
+            <div class="certifications-list">
+                <div class="cert-item">
+                    <div class="cert-name">Certified Scrum Product Owner (CSPO)</div>
+                    <div class="cert-issuer">Scrum Alliance</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">AWS Certified Cloud Practitioner</div>
+                    <div class="cert-issuer">Amazon Web Services</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">Agile Fundamentals (Scrum & Kanban)</div>
+                    <div class="cert-issuer">Professional Certification</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">IBM Data Analytics Specialization</div>
+                    <div class="cert-issuer">Coursera</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="recognition">
+        <div class="container">
+            <h2>Leadership & Recognition</h2>
+            <p class="section-subtitle">Making an impact beyond code</p>
+            
+            <div class="recognition-grid">
+                <div class="recognition-card">
+                    <p class="recognition-text">
+                        Led a <strong style="color: white;">30-member Martian Rover team</strong>, winning <strong style="color: var(--accent);">1st place globally</strong> at the European Rover Challenge 2021
+                    </p>
+                </div>
+                <div class="recognition-card">
+                    <p class="recognition-text">
+                        Recognized by <strong style="color: white;">CVS Health</strong> under the Joining Forces <strong style="color: var(--accent);">"Heart at Work"</strong> initiative
+                    </p>
+                </div>
+                <div class="recognition-card">
+                    <p class="recognition-text">
+                        Mentored <strong style="color: white;">150+ students</strong> as a Course Producer at USC, guiding industry-aligned project work
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p class="section-subtitle">I'm always open to discussing new opportunities, collaborations, or just chatting about tech and product</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>Louisville, KY</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <a href="mailto:shreyanayak36@gmail.com" class="contact-link">shreyanayak36@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">💼</span>
+                    <a href="https://linkedin.com/in/shreya-nayak" class="contact-link" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <a href="mailto:shreyanayak36@gmail.com" class="btn btn-primary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Shreya Nayak. Built with passion and precision.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections except hero
+        document.querySelectorAll('section:not(.hero)').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
